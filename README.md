@@ -12,10 +12,12 @@ A user skill for local Codex sessions that use Git and GitHub CLI. Ask for a sco
 | You already have a commit and want to push it | Checks the remote and destination branch, then verifies the published commit. |
 | You are contributing to a repository you can read | Pushes to your verified fork and opens the PR against the upstream branch. |
 | Your branch already has a PR | Looks up the matching head and base and preserves the existing PR's review state. |
+| Someone else needs to run the project | Selects files for that handoff, updates references to renamed files, and tries the documented command from a clean copy. |
+| You need a link for a report or an installer | Pins a cited result to its published commit; keeps an install link on the branch readers should follow. |
 
-The intended environment is local Codex, including Codex Desktop with a WSL shell. Install and authenticate `gh` in the environment where Codex runs. The skill also expects `git` and the repository's normal build and test tools when needed. Account permissions, network access, and repository policy still apply.
+Use `git` in the environment where Codex runs, including a WSL shell in Codex Desktop. A local commit needs no GitHub login. For GitHub operations, install and authenticate `gh` in that same environment.
 
-The scope is commits, pushes, and opening or updating PRs. Release automation, PR review loops, and CI repair are separate workflows.
+Repository handoff is optional; a routine commit or push does not rename or reorganize files. Release automation, PR review loops, and CI repair are separate workflows.
 
 ## Install
 
